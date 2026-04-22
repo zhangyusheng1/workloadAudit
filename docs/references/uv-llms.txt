@@ -1,0 +1,1 @@
+UV reference placeholder for LLM-oriented summaries.
