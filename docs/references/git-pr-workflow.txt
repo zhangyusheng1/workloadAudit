@@ -2,9 +2,10 @@ Git / PR 环境准备要点：
 1. 初始化本地 Git 仓库
 2. 设置 Git 用户名和邮箱
 3. 配置远程仓库 origin
-4. 创建功能分支
+4. 创建功能分支，并以 `main` 作为长期基线分支
 5. 执行 lint、test、build 质量门禁
 6. 保存 Review 记录
 7. 提交本地修改
 8. 推送到远程
-9. 使用自动化脚本或平台工作流发起 PR
+9. 使用 `npm run pr:auto` 或 `Auto PR` workflow 创建指向 `main` 的 PR
+10. 如果本机存在无效 `HTTP_PROXY` / `HTTPS_PROXY`，先清理再执行 GitHub CLI
