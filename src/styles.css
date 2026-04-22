@@ -1,11 +1,13 @@
 :root {
   color-scheme: light;
   --bg: #f4efe6;
-  --surface: rgba(255, 250, 242, 0.86);
+  --surface: rgba(255, 250, 242, 0.9);
   --ink: #1d1c1a;
   --muted: #5b554a;
   --line: rgba(29, 28, 26, 0.12);
   --accent: #8a3b12;
+  --warning: #9a2f1f;
+  --ok: #2d6a4f;
 }
 
 * {
@@ -19,6 +21,12 @@ body {
     radial-gradient(circle at top left, rgba(138, 59, 18, 0.14), transparent 32%),
     linear-gradient(180deg, #f9f4ed 0%, var(--bg) 100%);
   color: var(--ink);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
 }
 
 .app-shell {
@@ -58,29 +66,217 @@ body {
   line-height: 1.65;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
+.route-switch,
+.actions,
+.pagination,
+.card-header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.route-switch {
   margin-top: 24px;
 }
 
-.card {
-  min-height: 180px;
+.mode-button,
+.actions button,
+.pagination button {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-size: 15px;
+  cursor: pointer;
+  background: rgba(138, 59, 18, 0.12);
+  color: var(--ink);
+}
+
+.mode-button.active,
+.actions button,
+.pagination button:not(:disabled) {
+  background: var(--accent);
+  color: white;
+}
+
+.mode-button:disabled,
+.actions button:disabled,
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.panel {
+  min-height: 220px;
   padding: 22px;
   border: 1px solid var(--line);
   border-radius: 22px;
   background: rgba(255, 253, 249, 0.92);
 }
 
-.card h2 {
+.panel h2,
+.panel h3 {
   margin-top: 0;
-  margin-bottom: 10px;
-  font-size: 22px;
 }
 
-.card p {
-  margin: 0;
+.field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.field span,
+.meta,
+.status,
+.stat span {
   color: var(--muted);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: white;
+}
+
+.status {
+  margin-bottom: 0;
+}
+
+.task-status,
+.review-block,
+.pagination {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+}
+
+.preview {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.preview-list,
+.simple-list {
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.compact-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.stat {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  background: rgba(255, 248, 238, 0.9);
+}
+
+.stat strong {
+  display: block;
+  font-size: 24px;
+}
+
+.result-list {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.result-card {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: white;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge-ok {
+  color: var(--ok);
+  background: rgba(45, 106, 79, 0.12);
+}
+
+.badge-warning {
+  color: var(--warning);
+  background: rgba(154, 47, 31, 0.12);
+}
+
+.warning {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+mark {
+  padding: 0 2px;
+  background: rgba(241, 196, 15, 0.38);
+  border-radius: 4px;
+}
+
+.compare-view {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #f7f2ea;
+}
+
+.governance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.empty-state p,
+.result-card p {
+  margin: 0 0 8px;
   line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .workspace,
+  .governance-grid,
+  .compare-view,
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .route-switch,
+  .actions,
+  .pagination,
+  .card-header {
+    flex-wrap: wrap;
+  }
 }

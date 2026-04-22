@@ -1,0 +1,36 @@
+name: Auto PR
+
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "PR target branch"
+        required: true
+        default: "main"
+      head:
+        description: "PR source branch"
+        required: true
+      title:
+        description: "PR title"
+        required: true
+      body:
+        description: "PR body"
+        required: true
+
+jobs:
+  create-pr:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Create pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr create \
+            --repo "${{ github.repository }}" \
+            --base "${{ github.event.inputs.base }}" \
+            --head "${{ github.event.inputs.head }}" \
+            --title "${{ github.event.inputs.title }}" \
+            --body "${{ github.event.inputs.body }}"
